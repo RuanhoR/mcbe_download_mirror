@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-11-29T09:15:51.077Z",
+  "platforms": {
+    "win": {
+      "version": "20261115-1",
+      "file": "mcdownload.client.win.exe",
+      "size": 1196544,
+      "sha256": "4275009b9083d858b7bfa45864484672a528bb322bf7c9bba9eb784806158076",
+      "md5": "39fe5477a34bd09f8e69b454ee8b7419"
+    },
+    "android": {
+      "version": "20261129-1",
+      "file": "mcdownload.client.android.apk",
+      "size": 260390793,
+      "sha256": "cee1b51ba473cb3ea57a602546e8d5bc607b3c996281637a8ec8d4a349d6e1f9",
+      "md5": "30a47b7456966c00666f86c4f53381b0"
+    }
+  }
+}

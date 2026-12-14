@@ -1,0 +1,282 @@
+{
+  "generatedAt": "2026-11-12T14:21:33.383Z",
+  "sources": [
+    "../../src/views/Misc.vue",
+    "../../src/config.ts",
+    "../../src/i18n/zh.ts"
+  ],
+  "mirror": "mobile-cloud",
+  "share": "2yrhRLqd3yrif",
+  "shareUrl": "https://yun.139.com/shareweb/#/w/i/2yrhRLqd3yrif",
+  "parseSite": "https://ruanhor.dpdns.org",
+  "parsePath": "/a/g/download-netdist-files",
+  "miscSource": "https://www.mcappx.com/download/",
+  "sourceSite": "https://www.mcappx.com/download/",
+  "groups": [
+    {
+      "key": "framework",
+      "title": "Minecraft 框架",
+      "i18nKey": "minecraftFramework",
+      "items": [
+        {
+          "key": "framework.arm",
+          "group": "framework",
+          "arch": "arm",
+          "label": "Arm",
+          "dindex": 1,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/1"
+        },
+        {
+          "key": "framework.x86x64",
+          "group": "framework",
+          "arch": "x86x64",
+          "label": "x86/x64",
+          "dindex": 11,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/11"
+        },
+        {
+          "key": "framework.winPhoneArm",
+          "group": "framework",
+          "arch": "winPhoneArm",
+          "label": "Windows Phone Mobile arm",
+          "dindex": 9,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/9"
+        },
+        {
+          "key": "framework.winPhoneArm64",
+          "group": "framework",
+          "arch": "winPhoneArm64",
+          "label": "Windows Phone Mobile arm64",
+          "dindex": 0,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/0"
+        }
+      ]
+    },
+    {
+      "key": "mcdp",
+      "title": "MCDP（Minecraft 辅助安装程序）",
+      "i18nKey": "mcdp",
+      "items": [
+        {
+          "key": "mcdp.arm",
+          "group": "mcdp",
+          "arch": "arm",
+          "label": "Arm",
+          "dindex": 4,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/4"
+        },
+        {
+          "key": "mcdp.x86",
+          "group": "mcdp",
+          "arch": "x86",
+          "label": "x86",
+          "dindex": 3,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/3"
+        },
+        {
+          "key": "mcdp.x64",
+          "group": "mcdp",
+          "arch": "x64",
+          "label": "x64",
+          "dindex": 2,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/2"
+        }
+      ]
+    },
+    {
+      "key": "xboxGamingServices",
+      "title": "Xbox Gaming Services",
+      "i18nKey": "xboxGamingServices",
+      "items": [
+        {
+          "key": "xboxGamingServices.x86x64",
+          "group": "xboxGamingServices",
+          "arch": "x86x64",
+          "label": "x86/x64",
+          "dindex": 6,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/6"
+        }
+      ]
+    },
+    {
+      "key": "microsoftStore",
+      "title": "Microsoft Store",
+      "i18nKey": "microsoftStore",
+      "items": [
+        {
+          "key": "microsoftStore.x86x64",
+          "group": "microsoftStore",
+          "arch": "x86x64",
+          "label": "x86/x64",
+          "dindex": 7,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/7"
+        }
+      ]
+    },
+    {
+      "key": "xboxIdentityProvider",
+      "title": "Xbox Identity Provider",
+      "i18nKey": "xboxIdentityProvider",
+      "items": [
+        {
+          "key": "xboxIdentityProvider.x86x64",
+          "group": "xboxIdentityProvider",
+          "arch": "x86x64",
+          "label": "x86/x64",
+          "dindex": 8,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/8"
+        }
+      ]
+    },
+    {
+      "key": "gdkPatch",
+      "title": "GDK 功能修补应用",
+      "i18nKey": "gdkPatch",
+      "items": [
+        {
+          "key": "gdkPatch.x86x64",
+          "group": "gdkPatch",
+          "arch": "x86x64",
+          "label": "x86/x64",
+          "dindex": 10,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/10"
+        }
+      ]
+    },
+    {
+      "key": "appInstaller",
+      "title": "应用安装程序",
+      "i18nKey": "appInstaller",
+      "items": [
+        {
+          "key": "appInstaller.x86x64",
+          "group": "appInstaller",
+          "arch": "x86x64",
+          "label": "x86/x64",
+          "dindex": 5,
+          "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/5"
+        }
+      ]
+    }
+  ],
+  "byKey": {
+    "framework": [
+      {
+        "key": "framework.arm",
+        "group": "framework",
+        "arch": "arm",
+        "label": "Arm",
+        "dindex": 1,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/1"
+      },
+      {
+        "key": "framework.x86x64",
+        "group": "framework",
+        "arch": "x86x64",
+        "label": "x86/x64",
+        "dindex": 11,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/11"
+      },
+      {
+        "key": "framework.winPhoneArm",
+        "group": "framework",
+        "arch": "winPhoneArm",
+        "label": "Windows Phone Mobile arm",
+        "dindex": 9,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/9"
+      },
+      {
+        "key": "framework.winPhoneArm64",
+        "group": "framework",
+        "arch": "winPhoneArm64",
+        "label": "Windows Phone Mobile arm64",
+        "dindex": 0,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/0"
+      }
+    ],
+    "mcdp": [
+      {
+        "key": "mcdp.arm",
+        "group": "mcdp",
+        "arch": "arm",
+        "label": "Arm",
+        "dindex": 4,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/4"
+      },
+      {
+        "key": "mcdp.x86",
+        "group": "mcdp",
+        "arch": "x86",
+        "label": "x86",
+        "dindex": 3,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/3"
+      },
+      {
+        "key": "mcdp.x64",
+        "group": "mcdp",
+        "arch": "x64",
+        "label": "x64",
+        "dindex": 2,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/2"
+      }
+    ],
+    "xboxGamingServices": [
+      {
+        "key": "xboxGamingServices.x86x64",
+        "group": "xboxGamingServices",
+        "arch": "x86x64",
+        "label": "x86/x64",
+        "dindex": 6,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/6"
+      }
+    ],
+    "microsoftStore": [
+      {
+        "key": "microsoftStore.x86x64",
+        "group": "microsoftStore",
+        "arch": "x86x64",
+        "label": "x86/x64",
+        "dindex": 7,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/7"
+      }
+    ],
+    "xboxIdentityProvider": [
+      {
+        "key": "xboxIdentityProvider.x86x64",
+        "group": "xboxIdentityProvider",
+        "arch": "x86x64",
+        "label": "x86/x64",
+        "dindex": 8,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/8"
+      }
+    ],
+    "gdkPatch": [
+      {
+        "key": "gdkPatch.x86x64",
+        "group": "gdkPatch",
+        "arch": "x86x64",
+        "label": "x86/x64",
+        "dindex": 10,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/10"
+      }
+    ],
+    "appInstaller": [
+      {
+        "key": "appInstaller.x86x64",
+        "group": "appInstaller",
+        "arch": "x86x64",
+        "label": "x86/x64",
+        "dindex": 5,
+        "url": "https://ruanhor.dpdns.org/a/g/download-netdist-files/2yrhRLqd3yrif/5"
+      }
+    ]
+  },
+  "archPriority": [
+    "x86x64",
+    "x64",
+    "x86",
+    "arm",
+    "winPhoneArm64",
+    "winPhoneArm"
+  ]
+}

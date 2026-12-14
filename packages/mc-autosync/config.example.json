@@ -1,0 +1,15 @@
+{
+  "yidongAuth": "<base64 of pc:<account>:<token>>",
+  "userDomainId": "<139 userDomainId>",
+  "r2ApiToken": "<cloudflare R2 api token>",
+  "r2AccountId": "<cloudflare account id>",
+  "githubToken": "<github personal access token (optional)>",
+  "qaiuCookie": "XLA_CI=<cookie value>",
+  "r2RefreshToken": "<cloudflare refresh token>",
+  "r2TokenExpiresAt": "1970-01-01T00:00:00.000Z",
+  "r2AccessKey": "<S3 access key id>",
+  "r2SecretKey": "<S3 secret access key>",
+  "r2Endpoint": "https://<account-id>.r2.cloudflarestorage.com",
+  "r2Region": "auto",
+  "r2Bucket": "pub"
+}

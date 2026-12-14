@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Visual Studio / MSBuild 用的经典 .NET Framework 4.8 VB 工程（可选）。
+  命令行与 CI 一律走 build.mjs（直接调 Windows 自带 vbc.exe，不需要装 VS/SDK）。
+  两边共用 src/**/*.vb 与 resources/ 下的三个内嵌资源，逻辑名必须一致。
+-->
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7C2B52B9-8E52-4A80-A5B1-5B9A7A2E9F31}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>MCDownload</RootNamespace>
+    <AssemblyName>MCDownload.Client</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <ApplicationManifest>src\app.manifest</ApplicationManifest>
+    <ApplicationIcon>resources\app.ico</ApplicationIcon>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <OptionStrict>Off</OptionStrict>
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="resources\help.json">
+      <LogicalName>MCDownload.help.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="resources\attachments.json">
+      <LogicalName>MCDownload.attachments.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="resources\localhost.pfx">
+      <LogicalName>MCDownload.localhost.pfx</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="resources\app.ico">
+      <LogicalName>MCDownload.app.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\app.manifest" />
+    <None Include="package.json" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

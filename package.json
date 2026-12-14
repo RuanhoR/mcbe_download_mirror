@@ -1,0 +1,16 @@
+{
+  "name": "mcbe-download-mirror",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @lm0blog/mcd-site dev",
+    "build": "pnpm --filter @lm0blog/mcd-site build",
+    "build:autosync": "pnpm --filter @lm0blog/mc-autosync build",
+    "typecheck": "pnpm --filter @lm0blog/mcd-site typecheck"
+  }
+}

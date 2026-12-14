@@ -1,0 +1,2 @@
+# 构建产物：由 client:android:build 从 Android 工程复制过来
+bin/

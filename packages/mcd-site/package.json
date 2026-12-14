@@ -1,0 +1,45 @@
+{
+  "name": "@lm0blog/mcd-site",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Minecraft 基岩版与启动器下载站（mcd.wei.qzz.io），数据来自 lm0blog 的 /mcdownload API",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc -b --force",
+    "build": "vue-tsc -b --force && vite build && vite build --ssr src/entry-server.ts --outDir dist-server && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "deploy": "wrangler deploy",
+    "client:win:help": "node client/win/scripts/sync-help.mjs",
+    "client:win:help:check": "node client/win/scripts/sync-help.mjs --dry-run",
+    "client:win:attachments": "node client/win/scripts/sync-attachments.mjs",
+    "client:win:icon": "node client/win/scripts/make-icon.mjs",
+    "client:win:cert": "node client/win/scripts/make-cert.mjs",
+    "client:win:build": "node client/win/scripts/build.mjs",
+    "client:win:publish": "node client/win/scripts/publish.mjs",
+    "client:win:run": "node client/win/scripts/run.mjs",
+    "client:win:clean": "node client/win/scripts/clean.mjs",
+    "client:android:build": "node client/android/scripts/build.mjs",
+    "client:android:publish": "node client/android/scripts/publish.mjs",
+    "client:version": "node client/scripts/version-info.mjs",
+    "client:version:check": "node client/scripts/version-info.mjs --check",
+    "client:version:upload": "node client/scripts/version-info.mjs --upload"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "hash-wasm": "^4.13.0",
+    "node-forge": "^1.3.1",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/node-forge": "^1.3.14",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/tsconfig": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@lm0blog/mcd-win-client",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MCDownload Windows 客户端：VB.NET / WinForms（OreUI 风格），MCPC + BDS 安装与多实例管理",
+  "scripts": {
+    "help": "node scripts/sync-help.mjs",
+    "help:check": "node scripts/sync-help.mjs --dry-run",
+    "attachments": "node scripts/sync-attachments.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "cert": "node scripts/make-cert.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/run.mjs",
+    "start": "node scripts/run.mjs --no-build",
+    "devctl": "node scripts/devctl.mjs",
+    "publish:client": "wrangler r2 object put pub/mcdownload.client.win.exe --file=bin/MCDownload.Client.exe --content-type=application/octet-stream --remote",
+    "clean": "node scripts/clean.mjs"
+  }
+}

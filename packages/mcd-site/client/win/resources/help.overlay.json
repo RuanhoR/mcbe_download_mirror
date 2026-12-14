@@ -1,0 +1,461 @@
+{
+  "note": "人工整理层：依据 resources/help.txt（mcappx.com/help/、help/gdk-install/、help/uwp-install/、dev-docs/gdk-installer/ 的 CDP 抓取全文）压缩成可执行步骤。sync-help.mjs 会把本文件合并进 help.json，抓站失败也不影响客户端给出修复建议。",
+  "solutions": [
+    {
+      "id": "gaming-services-missing",
+      "codes": [],
+      "keywords": ["GamingServices", "Xbox Gaming Service", "GDK 打开没反应", "闪退", "特殊运行流程"],
+      "title": "GDK：Xbox Gaming Services 未安装 / 未初始化",
+      "build": "gdk",
+      "severity": "error",
+      "summary": "GDK 安装程序启动前会执行 Get-AppxPackage -Name Microsoft.GamingServices，返回空就直接终止并弹错误框（该对话框不受 /SILENT /VERYSILENT 控制）。",
+      "steps": [
+        "先安装 Xbox Gaming Services（附件按钮），安装时按提示输入 1 并回车；0x80073D02 / 0x80073D06 可忽略。",
+        "安装完成后必须在联网状态重启一次电脑，完成服务初始化。",
+        "Win+R 输入 services.msc，找到服务名为 GamingServices（不是 GamingServicesNet）的服务，状态应为「正在运行」。",
+        "仍无法初始化时运行 Xbox 官方游戏服务修复工具 https://aka.ms/GamingRepairTool，然后重新运行本客户端的安装。"
+      ],
+      "attachments": ["xboxGamingServices"]
+    },
+    {
+      "id": "framework-missing",
+      "codes": ["0X80073CF3", "0X80073D10"],
+      "keywords": ["找不到框架", "依赖", "安装框架卡住", "应用包相关项", "框架"],
+      "title": "UWP：缺少游戏框架 / 无法安装应用包相关项",
+      "build": "uwp",
+      "severity": "error",
+      "summary": "0x80073CF3 / 0x80073D10 常见于「程序包依赖于一个找不到的框架」或安装进度条卡在框架阶段。",
+      "steps": [
+        "下载并安装 Minecraft 框架（附件按钮，x86/x64 选 x86/x64，Arm 选 Arm）。",
+        "框架安装时按提示输入 1 并回车；0x80073D02 / 0x80073D06 属于已安装，可忽略。",
+        "回到「版本库」重新执行安装；本客户端用 Add-AppxPackage 部署，可把框架包路径填进「依赖包路径」一起提交。"
+      ],
+      "attachments": ["framework"]
+    },
+    {
+      "id": "package-conflict",
+      "codes": ["0X80073CF3"],
+      "keywords": ["已安装具有相同名称的不同程序包", "架构冲突", "conflict"],
+      "title": "UWP：同名不同架构的程序包冲突",
+      "build": "uwp",
+      "severity": "error",
+      "summary": "同一包名已装了另一个架构（例如已装 x64 又装 x86），部署会直接失败。",
+      "steps": [
+        "先备份存档（实例页 → 备份存档）。",
+        "开始菜单找到 Minecraft → 右键卸载，或用本客户端「卸载同版本」按钮执行 Remove-AppxPackage。",
+        "重新下载对应架构的安装包并安装。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "already-installed",
+      "codes": ["0X80073CFB"],
+      "keywords": ["已安装", "禁止重新安装", "第三方启动器"],
+      "title": "UWP：已安装同版本，禁止重新部署",
+      "build": "uwp",
+      "severity": "warn",
+      "summary": "当前用户已安装该应用的（未）打包版本，无法被同版本包替换。",
+      "steps": [
+        "备份存档后卸载现有 Minecraft（开始菜单右键卸载）。",
+        "若是用第三方基岩版启动器装的，去该启动器里卸载。",
+        "再重新执行安装；也可以勾选「先卸载同族包再安装」让客户端代劳。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "os-too-old",
+      "codes": ["0X80073CFD"],
+      "keywords": ["不兼容", "系统版本", "19041", "16299", "设备系列"],
+      "title": "系统版本过低，程序包与设备不兼容",
+      "build": "any",
+      "severity": "error",
+      "summary": "最新版 Minecraft 要求 Windows 10 19041（2004）及以上，教育版要求 16299 及以上；GDK 要求 18362 及以上且 x64。",
+      "steps": [
+        "Win+R 输入 msinfo32，查看「版本」号。",
+        "低于要求时在「设置 → Windows 更新」里更新系统；无法更新则改用更旧的 Minecraft 版本。",
+        "GDK 构建还需要 Windows 10/11 x64，且安装前必须装好 Xbox Gaming Services。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "firewall-service",
+      "codes": ["0X80073D0A"],
+      "keywords": ["防火墙", "Windows 防火墙服务未运行"],
+      "title": "Windows 防火墙服务未运行",
+      "build": "any",
+      "severity": "error",
+      "summary": "部署 Add 操作需要 Windows 防火墙服务，服务被禁用会直接失败。",
+      "steps": [
+        "启用 Windows 防火墙服务（MPSsvc）后重试。",
+        "若服务无法启动：以管理员身份运行 Minecraft 辅助部署程序（MCDP），主菜单输入 6 回车进入高级选项，再输入 1 回车执行修复。",
+        "显示「操作成功完成」后必须重启电脑，再重新安装。"
+      ],
+      "attachments": ["mcdp"]
+    },
+    {
+      "id": "class-not-registered",
+      "codes": ["0X80040154"],
+      "keywords": ["没有注册类", "应用安装程序", "0x80040154"],
+      "title": "没有注册类 / 应用安装程序需更新",
+      "build": "uwp",
+      "severity": "error",
+      "summary": "应用安装失败，错误消息：没有注册类。",
+      "steps": [
+        "下载并安装「应用安装程序」附件，更新后重试。",
+        "也可以改用本客户端的 Add-AppxPackage 部署（不依赖应用安装程序 GUI）。",
+        "若报的是「目标卷部署 Add 操作失败」，同时校验安装包是否损坏。"
+      ],
+      "attachments": ["appInstaller"]
+    },
+    {
+      "id": "sfc-repair",
+      "codes": ["0X8007007E"],
+      "keywords": ["扩展 DLL", "找不到指定的模块", "0x8007007E"],
+      "title": "无法加载扩展 DLL：系统文件损坏",
+      "build": "any",
+      "severity": "error",
+      "summary": "应用安装失败，错误 0x8007007E。",
+      "steps": [
+        "重新尝试安装一次。",
+        "仍失败：以管理员身份打开命令提示符，执行 sfc /scannow（可能需要几分钟）。",
+        "完成后重启电脑再安装。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "need-admin",
+      "codes": ["0X80073D28"],
+      "keywords": ["管理员权限", "需要管理员"],
+      "title": "安装需要管理员权限",
+      "build": "any",
+      "severity": "warn",
+      "summary": "部署失败：0x80073D28，该程序包安装失败，因为需要管理员权限。",
+      "steps": [
+        "GDK 安装：勾选「以管理员身份运行」，或右键安装包选「以管理员身份运行」。",
+        "UWP 的 Add-AppxPackage 是逐用户部署，通常不需要提权；若仍报此错，检查是否用了 -AllUsers 或组策略限制。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "corrupt-package",
+      "codes": ["0X80070570", "0X8007000B", "0X80073CF0"],
+      "keywords": ["无法打开包", "格式不正确", "文件损坏", "重新生成或重新签名", "校验"],
+      "title": "安装包损坏 / 无法打开包",
+      "build": "any",
+      "severity": "error",
+      "summary": "文件损坏或上传出错时，部署会报 0x80070570 / 0x8007000B / 0x80073CF0 等（错误码可能不同，处理一样）。",
+      "steps": [
+        "用下载旁的校验信息校验文件；本客户端下载完成后会检查文件头（Appx 应为 PK，exe 应为 MZ）和体积。",
+        "删除下载目录里的 .part / 损坏文件，重新从移动云盘镜像下载。",
+        "多次下载都损坏，换一个来源节点或到源站核对；仍不行可能是系统组件问题，先跑 sfc /scannow。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "clipsvc-broken",
+      "codes": ["0XC0020036", "0X80073CF6"],
+      "keywords": ["ClipSvc", "破解器", "进度条一直卡", "无法启动服务"],
+      "title": "正版验证 / 安装服务异常（进度条卡住）",
+      "build": "any",
+      "severity": "error",
+      "summary": "windows.licensing 无法启动 ClipSvc，常见于使用过破解器的机器。",
+      "steps": [
+        "以管理员身份运行 Minecraft 辅助部署程序（MCDP）。",
+        "主菜单输入 6 回车进入高级选项，再输入 1 回车执行修复。",
+        "显示「操作成功完成」后必须重启电脑，再重新安装 / 打开游戏。",
+        "修复后大概率会遇到 0x803F8001，按下面「授权/Store 登录」方案继续处理。"
+      ],
+      "attachments": ["mcdp"]
+    },
+    {
+      "id": "queued-forever",
+      "codes": [],
+      "keywords": ["Queued", "已排队", "蓝方块"],
+      "title": "安装状态一直 Queued（已排队）",
+      "build": "any",
+      "severity": "warn",
+      "summary": "应用安装程序里蓝色方块一直显示 Queued。",
+      "steps": [
+        "重启电脑后重试，可以多重启几次，直到黄色进度条开始走动。",
+        "仍不行改用本客户端的 Add-AppxPackage / MCDP 辅助部署，绕开应用安装程序。"
+      ],
+      "attachments": ["mcdp"]
+    },
+    {
+      "id": "sideload-permission",
+      "codes": [],
+      "keywords": ["安装权限不足", "获取应用的位置", "任何来源"],
+      "title": "安装权限不足 / 未允许任何来源",
+      "build": "uwp",
+      "severity": "warn",
+      "summary": "Windows 未允许从任何来源安装应用。",
+      "steps": [
+        "Win+I → 应用（Win11：应用 → 高级应用设置）。",
+        "找到「选择获取应用的位置」，选「任何来源」。",
+        "重新执行安装；本客户端用 Add-AppxPackage 部署，多数情况下不受该 GUI 限制。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "store-license",
+      "codes": ["0X803F8001"],
+      "keywords": ["803F8001", "授权", "正版", "解锁完整游戏", "Preview 版无法打开", "Microsoft Store"],
+      "title": "授权失败 0x803F8001 / 提示解锁完整游戏",
+      "build": "any",
+      "severity": "error",
+      "summary": "Microsoft Store 未登录已购买 Minecraft for Windows 的账号，或账号/应用缓存异常。",
+      "steps": [
+        "打开 Microsoft Store，登录已购买游戏的微软账户；没有 Store 就装「Microsoft Store」附件。",
+        "中国大陆用户 Preview 版：把系统区域改为「美国」（Win+I → 时间和语言 → 区域）。",
+        "账户缓存：在系统设置与 Store 中注销账号 → 重启 → 重新登录。",
+        "应用缓存：重置 Microsoft Store（设置 → 应用 → Microsoft Store → 高级选项 → 重置），重启后重装游戏。",
+        "若曾使用破解器，先按 ClipSvc 方案用 MCDP 修复正版验证服务。"
+      ],
+      "attachments": ["microsoftStore", "mcdp"]
+    },
+    {
+      "id": "store-missing",
+      "codes": [],
+      "keywords": ["无法打开这个应用", "Minecraft有问题", "缺少 Microsoft Store"],
+      "title": "系统缺少 Microsoft Store",
+      "build": "any",
+      "severity": "error",
+      "summary": "没有 Store 就无法完成正版验证与账号登录。",
+      "steps": [
+        "下载并安装 Microsoft Store 附件。",
+        "打开 Store 登录已购买 Minecraft for Windows 的微软账户。",
+        "再启动游戏；大概率接着遇到 0x803F8001，按授权方案处理。"
+      ],
+      "attachments": ["microsoftStore"]
+    },
+    {
+      "id": "logo-crash",
+      "codes": [],
+      "keywords": ["Mojang Logo", "闪退", "卡住", "Windows 更新被关闭", "精简版"],
+      "title": "在 Mojang Logo 卡住 / 闪退（UWP）",
+      "build": "uwp",
+      "severity": "error",
+      "summary": "常见原因是缺框架、正版验证服务异常、Windows 更新被关闭、系统未激活或精简版系统。",
+      "steps": [
+        "安装 Minecraft 框架并重装游戏。",
+        "检查 Windows Update 服务是否被工具/注册表关闭，恢复后重启。",
+        "使用过破解器：MCDP → 6 → 1 修复后重启。",
+        "检查系统是否激活、是否为精简版 Windows；精简版需重装官方系统。",
+        "0.15.0 版本自身 Bug 会闪退，建议换版本。"
+      ],
+      "attachments": ["framework", "mcdp"]
+    },
+    {
+      "id": "uwp-no-response",
+      "codes": [],
+      "keywords": ["打开后没有反应", "空白进度条", "图标下进度条"],
+      "title": "UWP 打开没反应 / 开始菜单图标下空白进度条",
+      "build": "uwp",
+      "severity": "error",
+      "summary": "应用部署状态异常，通常 MCDP 修复一次即可。",
+      "steps": [
+        "以管理员身份运行 MCDP，主菜单 6 → 高级选项 → 1。",
+        "显示「操作成功完成」后重启电脑。",
+        "重启后从开始菜单重新启动游戏。"
+      ],
+      "attachments": ["mcdp"]
+    },
+    {
+      "id": "gdk-no-response",
+      "codes": [],
+      "keywords": ["GDK 打开后没有反应", "GameInput", "GamingServices", "无法加载 GameInput 支持", "缺少必要组件"],
+      "title": "GDK 打开没反应 / 缺少必要组件",
+      "build": "gdk",
+      "severity": "error",
+      "summary": "Xbox Gaming Services 未装或未初始化、Microsoft GameInput 未装，是最常见的两类原因。",
+      "steps": [
+        "确认 Microsoft.GamingServices 包存在，且 GamingServices 服务正在运行（见 Gaming Services 方案）。",
+        "确认 Microsoft GameInput 已安装；它是安装 Minecraft 时自动装的，不要手动卸载。",
+        "缺失就重新运行 GDK 安装程序（会解压并自动安装 GameInputRedist.msi 与 VC_redist.x64.exe）。",
+        "仍不行运行 Xbox 官方游戏服务修复工具 https://aka.ms/GamingRepairTool。"
+      ],
+      "attachments": ["xboxGamingServices"]
+    },
+    {
+      "id": "gdk-dll-missing",
+      "codes": [],
+      "keywords": ["找不到 DLL", "VC 运行库", "MSVCP", "VCRUNTIME"],
+      "title": "GDK 提示找不到 DLL（VC++ 运行库缺失）",
+      "build": "gdk",
+      "severity": "error",
+      "summary": "缺失 Microsoft Visual C++ 2015-2022 Redistributable。",
+      "steps": [
+        "重新运行 GDK 安装程序，让它自动安装 <安装目录>\\Installers\\VC_redist.x64.exe。",
+        "不要卸载 Microsoft GameInput 与 VC 运行库，它们是游戏运行必需依赖。",
+        "重新安装到独立目录可避免与旧版本文件冲突。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "gdk-input-and-invite",
+      "codes": [],
+      "keywords": ["鼠标键盘", "联机请求", "磁贴", "mcworld", "mcpack", "URL Protocol"],
+      "title": "GDK 无法用鼠标键盘 / 无法接受联机邀请 / 文件关联缺失",
+      "build": "gdk",
+      "severity": "warn",
+      "summary": "GDK 相对 UWP 缺失的能力，由 MCAPPX 的 GDK 功能修补应用（Minecraft_LaunchHelper.exe）补齐。",
+      "steps": [
+        "下载 GDK 功能修补应用，右键「以管理员身份运行」。",
+        "安装后开始菜单会出现 Minecraft GDK Launcher / Minecraft Preview GDK Launcher，可从那里启动游戏。",
+        "也可用 URL 协议启动：mcappx-minecraft: 或 mcappx-minecraft-preview:（编辑器参数 ?Editor=true）。",
+        "注意：该修补应用只支持从 MCAPPX 版本库下载安装的 Minecraft，不支持 Xbox / Microsoft Store 渠道。"
+      ],
+      "attachments": ["gdkPatch"]
+    },
+    {
+      "id": "login-errors",
+      "codes": [],
+      "keywords": ["蝙蝠", "苦力怕", "弩", "溺尸", "恶魂", "萤石", "干草块", "猪灵", "河豚", "炼药锅", "Xbox Live"],
+      "title": "游戏内登录 Xbox Live 报错",
+      "build": "any",
+      "severity": "warn",
+      "summary": "蝙蝠=装 Xbox Identity Provider；苦力怕/炼药锅=网络；弩/萤石=重启或等待服务；恶魂/干草块=注销重登；猪灵/河豚=多设备登录或完全退出重置。",
+      "steps": [
+        "「蝙蝠」：下载安装 Xbox Identity Provider 后重新登录。",
+        "「恶魂」「干草块」：注销 Xbox Live / 微软账户后重新登录，确保 Xbox 应用为最新。",
+        "「猪灵」「河豚」：完全关闭游戏、重启设备后重试。",
+        "「溺尸」：官方只给出重装系统方案，先确认系统与账号状态。",
+        "网络类错误（苦力怕 / 弩 / 萤石 / 炼药锅）：检查网络质量、重启游戏或稍后重试。"
+      ],
+      "attachments": ["xboxIdentityProvider"]
+    },
+    {
+      "id": "zip-instead-of-appx",
+      "codes": [],
+      "keywords": ["zip", "扩展名", "重命名", "无法被识别"],
+      "title": "下载下来是 .zip 而不是 .Appx",
+      "build": "uwp",
+      "severity": "info",
+      "summary": "139 分享解析出来的文件名可能被带成 .zip，内容其实是 Appx（ZIP 容器）。",
+      "steps": [
+        "把扩展名从 .zip 改成 .Appx（资源管理器「查看 → 显示 → 文件扩展名」）。",
+        "确认扩展名前有点号，且没有被删掉。",
+        "本客户端下载完成后按文件头自动识别：PK 开头按 UWP 处理并自动改名为 .appx。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "smartscreen",
+      "codes": [],
+      "keywords": ["SmartScreen", "仍要运行", "Defender"],
+      "title": "安装包被 Defender SmartScreen 阻止",
+      "build": "gdk",
+      "severity": "info",
+      "summary": "未签名的 GDK 安装程序常触发 SmartScreen。",
+      "steps": [
+        "点击「更多信息」，再点「仍要运行」。",
+        "校验文件完整性后再运行，不要对来路不明的 exe 放行。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "mirror-quota",
+      "codes": [],
+      "keywords": ["daily limit", "额度", "quota", "解析失败", "429"],
+      "title": "移动云盘镜像解析额度用尽 / 解析失败",
+      "build": "any",
+      "severity": "warn",
+      "summary": "本站解析接口按 IP 计次（游客 4 次/天，登录 20 次/天），超额不会返回直链。",
+      "steps": [
+        "点「打开解析落地页」在浏览器里完成解析（登录账号可提高额度）。",
+        "把浏览器拿到的直链粘进「手动直链」输入框再点下载。",
+        "或者选「从本地文件安装」，直接指向已经下载好的 Appx / exe。",
+        "额度在 UTC 零点重置；换网络也可临时绕过，请勿滥用公共镜像。"
+      ],
+      "attachments": []
+    },
+    {
+      "id": "multi-instance",
+      "codes": [],
+      "keywords": ["多版本共存", "多个实例", "单版本模式", "启动多个"],
+      "title": "多版本共存 / 多实例说明",
+      "build": "any",
+      "severity": "info",
+      "summary": "GDK 安装向导提供「单版本模式」与「多版本共存模式」；UWP 受系统包管理限制，同一包名只能注册一个版本。",
+      "steps": [
+        "GDK：给每个实例一个独立的绝对安装目录（/DIR=\"D:\\MC\\<名字>\"），客户端会把每次安装登记成独立实例，可同时启动多个。",
+        "GDK 交互式安装时若出现模式选择，需要共存就选「多版本共存模式」并阅读安装程序说明。",
+        "UWP：系统不允许同包名多版本并存。用「实例」页的备份存档 / 恢复存档做存档隔离，切换版本时再重新部署。",
+        "GDK 安装程序会清理安装目录里符合规则的旧版冗余文件，别把个人文件放进安装目录。"
+      ],
+      "attachments": []
+    }
+  ],
+  "installGuides": {
+    "gdk": {
+      "title": "GDK 构建（exe）静默安装",
+      "build": "gdk",
+      "intro": "2025-09-03 之后发布的 Release 1.21.120 / Preview 1.21.120.21 及之后版本是 GDK 构建，安装包为 exe。参数来自 MCAPPX 开发者文档《GDK 的安装程序文档》，客户端的「安装参数」面板就是这几项的图形化。",
+      "requirements": [
+        "Windows 10 18362 及以上，x64；低版本会直接装不上。",
+        "安装前必须有 Microsoft.GamingServices 包，否则安装程序会终止并弹框（静默参数压不住该弹框）。",
+        "解压完成后会自动装 GameInputRedist.msi（有对话框）与 VC_redist.x64.exe，不要卸载这两项。",
+        "需要多实例时给每个实例独立的绝对 /DIR 路径。"
+      ],
+      "args": [
+        { "flag": "/SILENT", "ui": "silentMode", "label": "静默（保留进度条）", "desc": "不弹向导对话框，仍显示安装进度。" },
+        { "flag": "/VERYSILENT", "ui": "silentMode", "label": "完全静默（无界面）", "desc": "无界面、无进度条；失败时只能靠 /LOG 排查。" },
+        { "flag": "/DIR=\"X:\\dirname\"", "ui": "installDir", "label": "安装目录", "desc": "只允许绝对路径，如 D:\\Minecraft；未指定或无效则默认 C:\\Program Files\\。" },
+        { "flag": "/LOG", "ui": "enableLog", "label": "写安装日志", "desc": "可跟 =\"路径\"；不写路径时落在 TEMP。文件已存在会被覆盖。" },
+        { "flag": "/MERGETASKS=\"...\"", "ui": "tasks", "label": "附加任务", "desc": "多个任务用逗号隔开：desktopicon（桌面快捷方式）、editordesktopicon（编辑器桌面快捷方式）、editorstartmenuicon（编辑器开始菜单快捷方式）。默认都不执行。" },
+        { "flag": "/NORESTART", "ui": "noRestart", "label": "禁止安装后重启", "desc": "装完依赖后不让安装程序通知系统重启；装完仍建议联网重启一次以初始化 Gaming Services。" },
+        { "flag": "<自定义>", "ui": "extraArgs", "label": "额外参数", "desc": "原样追加到命令行，供新版安装程序新增开关使用。" }
+      ],
+      "examples": [
+        "setup.exe /SILENT /DIR=\"D:\\Minecraft\"",
+        "setup.exe /VERYSILENT /LOG=\"C:\\install.log\"",
+        "setup.exe /SILENT /MERGETASKS=\"desktopicon\"",
+        "setup.exe /VERYSILENT /DIR=\"D:\\MC\\26.63\" /LOG /NORESTART"
+      ],
+      "notes": [
+        "交互模式（不加 /SILENT）会显示安装向导，里面可以选「单版本模式 / 多版本共存模式」。",
+        "安装程序会按白名单删除安装目录里的旧版冗余文件，请勿在其中放个人文件。",
+        "安装结束建议联网重启一次，再启动游戏。"
+      ]
+    },
+    "uwp": {
+      "title": "UWP 构建（Appx）安装与安装后取状态",
+      "build": "uwp",
+      "intro": "2025-09-03 之前发布的 Release 1.21.114 / Preview 1.21.120.20 及之前版本是 UWP 构建，安装包为 Appx（本质是 ZIP，常被解析成 .zip）。",
+      "requirements": [
+        "系统版本达到该包的最低版本（最新版要求 19041 及以上，教育版 16299 及以上）。",
+        "首次使用需先装 Minecraft 框架，否则会报 0x80073CF3。",
+        "需要在 Microsoft Store 登录已购买 Minecraft for Windows 的账户才能正常游玩。",
+        "同一包名只能注册一个版本，多版本请做存档备份后切换。"
+      ],
+      "args": [
+        { "flag": "Add-AppxPackage -Path", "ui": "packagePath", "label": "主包路径", "desc": "客户端调用 PowerShell 部署，不依赖「应用安装程序」GUI。" },
+        { "flag": "-DependencyPath", "ui": "dependencyPath", "label": "依赖框架包", "desc": "把 Minecraft 框架包一起提交，可绕开「找不到框架」。" },
+        { "flag": "Get-AppxPackage", "ui": "statusAfterInstall", "label": "安装后取状态", "desc": "安装完成后固定执行：读取 Name / Version / PackageFullName / InstallLocation / Status / PackageFamilyName 与应用 AppId。" },
+        { "flag": "-ForceApplicationShutdown", "ui": "forceReinstall", "label": "先卸载同族包", "desc": "处理 0x80073CFB / 0x80073CF3 冲突；操作前会提示备份存档。" }
+      ],
+      "examples": [
+        "Add-AppxPackage -Path \"D:\\MC\\Minecraft_1.21.114.Appx\" -DependencyPath \"D:\\MC\\Framework.Appx\"",
+        "Get-AppxPackage -Name Microsoft.MinecraftUWP | Select-Object Name,Version,Status,InstallLocation",
+        "explorer.exe shell:appsFolder\\Microsoft.MinecraftUWP_8wekyb3d8bbwe!App"
+      ],
+      "notes": [
+        "双击 Appx 若弹不出应用安装程序，装「应用安装程序」附件，或改用本客户端 / MCDP 辅助部署。",
+        "安装后必须确认 Status 正常、Store 已登录已购账号，否则启动时会遇到 0x803F8001。",
+        "客户端把取到的包状态写进实例记录，实例页可直接查看。"
+      ]
+    }
+  },
+  "checks": [
+    { "key": "osBuild", "title": "系统版本满足最低要求", "fix": "os-too-old", "attachments": [] },
+    { "key": "gamingServicesPackage", "title": "Microsoft.GamingServices 包已安装（GDK 前置）", "fix": "gaming-services-missing", "attachments": ["xboxGamingServices"] },
+    { "key": "gamingServicesService", "title": "GamingServices 服务正在运行", "fix": "gaming-services-missing", "attachments": ["xboxGamingServices"] },
+    { "key": "gameInput", "title": "Microsoft GameInput 运行库存在", "fix": "gdk-no-response", "attachments": [] },
+    { "key": "appInstaller", "title": "应用安装程序（App Installer）已安装", "fix": "class-not-registered", "attachments": ["appInstaller"] },
+    { "key": "store", "title": "Microsoft Store 已安装", "fix": "store-missing", "attachments": ["microsoftStore"] },
+    { "key": "framework", "title": "Minecraft 框架包已安装", "fix": "framework-missing", "attachments": ["framework"] },
+    { "key": "firewall", "title": "Windows 防火墙服务可用", "fix": "firewall-service", "attachments": ["mcdp"] },
+    { "key": "windowsUpdate", "title": "Windows Update 服务未被禁用", "fix": "logo-crash", "attachments": ["mcdp"] },
+    { "key": "minecraftPackages", "title": "已部署的 Minecraft 包状态", "fix": "store-license", "attachments": ["microsoftStore"] }
+  ]
+}

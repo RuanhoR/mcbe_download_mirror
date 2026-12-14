@@ -1,0 +1,28 @@
+{
+  "name": "@lm0blog/mc-autosync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Linux 定时更新器：内置过 CF 浏览器，检查 7zip / launcher / mcbe / mcpc 更新，139 云盘上传 + R2 同步，带 web 记录界面",
+  "bin": {
+    "mc-autosync": "dist/bundle.js"
+  },
+  "scripts": {
+    "prepare": "node scripts/prepare.mjs",
+    "build": "node build.mjs",
+    "fetch:deps": "node scripts/fetch-deps.mjs",
+    "fetch:browser": "node scripts/fetch-browser.mjs",
+    "start": "node dist/bundle.js",
+    "once": "node dist/bundle.js --once"
+  },
+  "dependencies": {
+    "camoufox": "^0.5.9",
+    "playwright-core": "^1.62.0"
+  },
+  "devDependencies": {
+    "rolldown": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  }
+}

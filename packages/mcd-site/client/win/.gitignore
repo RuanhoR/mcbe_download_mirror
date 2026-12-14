@@ -1,0 +1,17 @@
+# 构建产物 / 缓存
+bin/
+obj/
+.cache/
+
+# 调试端口截图 / 控件树导出（本地验证用，不入库）
+.dev/
+
+# 本地 OAuth 回调证书（含私钥，构建时自动生成，不入库）
+# 由 mcd-site/public/favicon.svg 生成（构建时自动重做）
+resources/app.ico
+resources/localhost.pfx
+resources/localhost.cer
+resources/*.key.tmp
+resources/*.pem.tmp
+
+# 抓取快照是纯文本，便于排错；help.json 与 attachments.json 需要入库（exe 会内嵌）

@@ -1,0 +1,5 @@
+# https://mcd.wei.qzz.io/robots.txt
+User-agent: *
+Disallow:
+
+Sitemap: https://mcd.wei.qzz.io/sitemap.xml

@@ -1,0 +1,26 @@
+/**
+ * 直接覆盖线上那个「代码已丢失」的 worker（mcbe-download）：
+ * zone 路由 mcd.wei.qzz.io/* 本来就是指着它的，同名部署即接管，不动 DNS。
+ *
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "mcbe-download",
+	"compatibility_date": "2026-03-01",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "single-page-application"
+	},
+	"build": {
+		"watch_dir": "./src",
+		"command": "pnpm build"
+	},
+	"routes": [
+		{
+			"pattern": "mcd.wei.qzz.io/*",
+			"zone_name": "wei.qzz.io"
+		}
+	]
+}

@@ -1,0 +1,23 @@
+# mcbe_download_mirror 的 pnpm workspace 根配置。
+# 一份根 lockfile，`pnpm install` 一次装全两个包。
+packages:
+  - 'packages/*'
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: true
+  vue-demi: true
+  '@parcel/watcher': true
+
+# 全仓统一版本：各包 package.json 里写 "catalog:"，改版本只动这里。
+# wrangler 必须精确 pin（wrangler.jsonc 的 $schema 指向 node_modules 里的包）。
+catalog:
+  typescript: ~5.9.3
+  vue: ^3.5.30
+  vue-router: ^4.6.4
+  vue-tsc: ^3.2.5
+  '@vue/tsconfig': ^0.9.0
+  '@vitejs/plugin-vue': ^6.0.5
+  vite: ^8.3.5
+  wrangler: 4.160.0
